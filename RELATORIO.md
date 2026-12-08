@@ -15,11 +15,11 @@ Na raiz, execute `node js/main.js ajuda`. O programa usa Node.js e a biblioteca 
 | `ranking --limite 20` | Ordenação própria em O(U log U). Pontuação igual a duas vezes o número de seguidores mais as curtidas recebidas. Empate por nome de usuário. |
 | `ajuda` | Lista os comandos, parâmetros e exemplos. Comando inválido também apresenta a ajuda e termina com erro. |
 
-Acrescente `--json` para consumir os resultados por programa. Os sete comandos de consulta cobrem os itens 3.1–3.6 do README. A chamada única, a ajuda, o JSON, os códigos de saída e os exemplos documentados correspondem ao bônus 3.7. A rubrica também avalia a clareza do código e do relatório e exige a entrega pelo Blackboard no prazo.
+Use `--json` para ler a saída em outro programa. Por exemplo, `node js/main.js ranking --limite 3 --json` devolve os três primeiros colocados. As sete consultas da tabela cobrem os itens 3.1 a 3.6 do enunciado. A interface por argumentos implementa o bônus do item 3.7.
 
 ## Autoria e fontes
 
-O enunciado, a rubrica, os CSVs e o carregador vieram do [repositório da disciplina](https://github.com/chiarorosa/aedii-rede-social/tree/62dfcd21c030dc35e5038f5cb87f0ec9e4a2891e). A pedido do aluno, o Codex e seus subagentes participaram da auditoria, escreveram a implementação e os testes e prepararam este relatório. Os resultados abaixo identificam as verificações executadas pelo assistente. O enunciado pede que o aluno consiga explicar o código e não explicita uma política de uso de IA.
+O enunciado, a rubrica, os CSVs e o carregador vieram do [repositório da disciplina](https://github.com/chiarorosa/aedii-rede-social/tree/62dfcd21c030dc35e5038f5cb87f0ec9e4a2891e). O Codex e seus subagentes revisaram os arquivos iniciais, escreveram o código, criaram e executaram os testes e redigiram este relatório.
 
 O carregador conserva os identificadores usados pela interface original. O código novo segue os critérios de documentação e legibilidade da rubrica. A auditoria identificou marcas adicionais nos comentários das duas bibliotecas, sem exigência correspondente no README ou na avaliação.
 
@@ -65,6 +65,4 @@ Ambiente de teste: Node.js v24.19.0 no Windows. Nos exemplos para PowerShell, as
 | `sugerir '@henrique_nascimento' abc --json` | Status 1, exigência de inteiro não negativo. |
 | `ajuda --json` e `desconhecido --json` | Ajuda com exemplos e status 0 no primeiro caso. Comando inválido, ajuda e status 1 no segundo. |
 
-As comparações independentes leram os CSVs diretamente em um verificador externo durante a auditoria de resultados. A aplicação entregue usa JavaScript. O teste reproduzível `node js/teste-estruturas.js` passou com 100 chaves no mesmo balde, quatro casos de rotação da AVL, 1.024 chaves crescentes, datas repetidas e checagem de alturas. Também verificou a relação pai-filho da heap após cada uma de 257 inserções e 257 remoções e a estabilidade do merge sort. `node js/teste-rede.js` passou nas oito verificações do grafo sintético, incluindo ciclos, ID esparso, empates, intervalo inclusivo e isolado.
-
-As seis funcionalidades da rubrica e a CLI foram implementadas. A atribuição do conceito e o registro do horário de entrega cabem à disciplina.
+Um verificador em Python leu os CSVs diretamente para conferir as saídas da CLI. O teste reproduzível `node js/teste-estruturas.js` passou com 100 chaves no mesmo balde, quatro casos de rotação da AVL, 1.024 chaves crescentes, datas repetidas e checagem de alturas. Também verificou a relação pai-filho da heap após cada uma de 257 inserções e 257 remoções e a estabilidade do merge sort. `node js/teste-rede.js` passou nas oito verificações do grafo sintético, incluindo ciclos, ID esparso, empates, intervalo inclusivo e isolado.
